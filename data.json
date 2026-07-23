@@ -1,0 +1,1382 @@
+{
+ "meta": {
+  "title": "Quantum Crypto Zoo",
+  "subtitle": "implications & black-box separations below one-way functions",
+  "canvas": {
+   "w": 1300,
+   "h": 1840
+  }
+ },
+ "bands": [
+  {
+   "name": "QuantuMania",
+   "cond": "BQP ≠ QCMA",
+   "hint": "breakable with a QCMA oracle",
+   "y0": 20,
+   "y1": 520
+  },
+  {
+   "name": "CountCrypt",
+   "cond": "BQP ≠ PP",
+   "hint": "breakable with a PP / #P oracle",
+   "y0": 520,
+   "y1": 1290
+  },
+  {
+   "name": "NanoCrypt",
+   "cond": "",
+   "hint": "not known to break even given PP",
+   "y0": 1290,
+   "y1": 1820
+  }
+ ],
+ "papers": {
+  "GGM86": {
+   "t": "How to Construct Random Functions (PRFs from PRGs)",
+   "a": "Goldreich, Goldwasser, Micali",
+   "v": "J. ACM 1986",
+   "u": "https://scholar.google.com/scholar?q=How+to+construct+random+functions+Goldreich+Goldwasser+Micali"
+  },
+  "HILL99": {
+   "t": "A Pseudorandom Generator from any One-way Function",
+   "a": "Håstad, Impagliazzo, Levin, Luby",
+   "v": "SIAM J. Comput. 1999",
+   "u": "https://scholar.google.com/scholar?q=A+pseudorandom+generator+from+any+one-way+function+Hastad+Impagliazzo+Levin+Luby"
+  },
+  "Zha12": {
+   "t": "How to Construct Quantum Random Functions (post-quantum PRFs)",
+   "a": "Zhandry",
+   "v": "FOCS 2012",
+   "u": "https://scholar.google.com/scholar?q=How+to+construct+quantum+random+functions+Zhandry"
+  },
+  "AC12": {
+   "t": "Quantum Money from Hidden Subspaces",
+   "a": "Aaronson, Christiano",
+   "v": "STOC 2012",
+   "u": "https://arxiv.org/abs/1203.4740"
+  },
+  "JLS18": {
+   "t": "Pseudorandom Quantum States",
+   "a": "Ji, Liu, Song",
+   "v": "CRYPTO 2018",
+   "u": "https://arxiv.org/abs/1711.00385"
+  },
+  "BS19": {
+   "t": "(Pseudo) Random Quantum States with Binary Phase",
+   "a": "Brakerski, Shmueli",
+   "v": "TCC 2019",
+   "u": "https://arxiv.org/abs/1906.10611"
+  },
+  "Zha19": {
+   "t": "Quantum Lightning Never Strikes the Same State Twice",
+   "a": "Zhandry",
+   "v": "EUROCRYPT 2019",
+   "u": "https://arxiv.org/abs/1711.02276"
+  },
+  "AGKZ20": {
+   "t": "One-shot Signatures and Applications to Hybrid Quantum/Classical Authentication",
+   "a": "Amos, Georgiou, Kiayias, Zhandry",
+   "v": "STOC 2020",
+   "u": "https://eprint.iacr.org/2020/107"
+  },
+  "Kre21": {
+   "t": "Quantum Pseudorandomness and Classical Complexity",
+   "a": "Kretschmer",
+   "v": "TQC 2021",
+   "u": "https://arxiv.org/abs/2103.09320"
+  },
+  "BCKM21": {
+   "t": "One-Way Functions Imply Secure Computation in a Quantum World",
+   "a": "Bartusek, Coladangelo, Khurana, Ma",
+   "v": "CRYPTO 2021",
+   "u": "https://arxiv.org/abs/2011.13486"
+  },
+  "GLSV21": {
+   "t": "Oblivious Transfer is in MiniQCrypt",
+   "a": "Grilo, Lin, Song, Vaikuntanathan",
+   "v": "EUROCRYPT 2021",
+   "u": "https://arxiv.org/abs/2011.14980"
+  },
+  "MY22": {
+   "t": "Quantum Commitments and Signatures Without One-Way Functions",
+   "a": "Morimae, Yamakawa",
+   "v": "CRYPTO 2022",
+   "u": "https://arxiv.org/abs/2112.06369"
+  },
+  "AQY22": {
+   "t": "Cryptography from Pseudorandom Quantum States (SKE, PRFS, commitments)",
+   "a": "Ananth, Qian, Yuen",
+   "v": "CRYPTO 2022",
+   "u": "https://arxiv.org/abs/2112.10020"
+  },
+  "AGQY22": {
+   "t": "Pseudorandom (Function-Like) Quantum State Generators: New Definitions and Applications",
+   "a": "Ananth, Gulati, Qian, Yuen",
+   "v": "TCC 2022",
+   "u": "https://doi.org/10.1007/978-3-031-22318-1_9"
+  },
+  "ACC22": {
+   "t": "On the Impossibility of Key Agreements from Quantum Random Oracles",
+   "a": "Austrin, Chung, Chung, Fu, Lin, Mahmoody",
+   "v": "CRYPTO 2022",
+   "u": "https://eprint.iacr.org/2022/218"
+  },
+  "Yan22": {
+   "t": "General Properties of Quantum Bit Commitments",
+   "a": "Yan",
+   "v": "ASIACRYPT 2022",
+   "u": "https://eprint.iacr.org/2020/1488"
+  },
+  "BCQ23": {
+   "t": "On the Computational Hardness Needed for Quantum Cryptography (EFI pairs)",
+   "a": "Brakerski, Canetti, Qian",
+   "v": "ITCS 2023",
+   "u": "https://arxiv.org/abs/2209.04101"
+  },
+  "KQST23": {
+   "t": "Quantum Cryptography in Algorithmica",
+   "a": "Kretschmer, Qian, Sinha, Tal",
+   "v": "STOC 2023",
+   "u": "https://arxiv.org/abs/2212.00879"
+  },
+  "KNY23": {
+   "t": "Publicly Verifiable Deletion from Minimal Assumptions",
+   "a": "Kitagawa, Nishimaki, Yamakawa",
+   "v": "TCC 2023",
+   "u": "https://scholar.google.com/scholar?q=Publicly+Verifiable+Deletion+from+Minimal+Assumptions+Kitagawa+Nishimaki+Yamakawa"
+  },
+  "MY23": {
+   "t": "Quantum Advantage from One-Way Functions",
+   "a": "Morimae, Yamakawa",
+   "v": "CRYPTO 2024",
+   "u": "https://arxiv.org/abs/2302.04749"
+  },
+  "AGKL24": {
+   "t": "Pseudorandom Isometries",
+   "a": "Ananth, Gulati, Kaleoglu, Lin",
+   "v": "EUROCRYPT 2024",
+   "u": "https://arxiv.org/abs/2311.02901"
+  },
+  "CM24": {
+   "t": "On Black-Box Separations of Quantum Digital Signatures from Pseudorandom States",
+   "a": "Coladangelo, Mutreja",
+   "v": "TCC 2024",
+   "u": "https://arxiv.org/abs/2402.08194"
+  },
+  "MY24": {
+   "t": "One-Wayness in Quantum Cryptography (OWSG)",
+   "a": "Morimae, Yamakawa",
+   "v": "TQC 2024",
+   "u": "https://arxiv.org/abs/2210.03394"
+  },
+  "KT24": {
+   "t": "Commitments from Quantum One-Wayness",
+   "a": "Khurana, Tomer",
+   "v": "STOC 2024",
+   "u": "https://arxiv.org/abs/2310.11526"
+  },
+  "CGG24": {
+   "t": "On Central Primitives for Quantum Cryptography with Classical Communication",
+   "a": "Chung, Goldin, Gray",
+   "v": "CRYPTO 2024",
+   "u": "https://arxiv.org/abs/2402.17715"
+  },
+  "KMNY24": {
+   "t": "Quantum Public-Key Encryption with Tamper-Resilient Public Keys from One-Way Functions",
+   "a": "Kitagawa, Morimae, Nishimaki, Yamakawa",
+   "v": "CRYPTO 2024",
+   "u": "https://arxiv.org/abs/2304.01800"
+  },
+  "MW24": {
+   "t": "Robust Quantum Public-Key Encryption with Applications to Quantum Key Distribution (2-message QKD)",
+   "a": "Malavolta, Walter",
+   "v": "CRYPTO 2024",
+   "u": "https://eprint.iacr.org/2023/500"
+  },
+  "LMW24": {
+   "t": "A One-Query Lower Bound for Unitary Synthesis and Breaking Quantum Cryptography",
+   "a": "Lombardi, Ma, Wright",
+   "v": "STOC 2024",
+   "u": "https://eprint.iacr.org/2023/1602"
+  },
+  "BJ24": {
+   "t": "Commitments are Equivalent to Statistically-Verifiable One-Way State Generators",
+   "a": "Batra, Jain",
+   "v": "FOCS 2024",
+   "u": "https://arxiv.org/abs/2404.03220"
+  },
+  "CCS24": {
+   "t": "The Power of a Single Haar Random State: Constructing and Separating Quantum Pseudorandomness (1-PRS)",
+   "a": "Chen, Coladangelo, Sattath",
+   "v": "EUROCRYPT 2025",
+   "u": "https://arxiv.org/abs/2404.03295"
+  },
+  "AGL24": {
+   "t": "Cryptography in the Common Haar State Model: Feasibility Results and Separations",
+   "a": "Ananth, Gulati, Lin",
+   "v": "TCC 2025",
+   "u": "https://arxiv.org/abs/2407.07908"
+  },
+  "CGGHLP23": {
+   "t": "On the Computational Hardness of Quantum One-Wayness",
+   "a": "Cavalar, Goldin, Gray, Hall, Liu, Pelecanos",
+   "v": "Quantum (2025)",
+   "u": "https://arxiv.org/abs/2312.08363"
+  },
+  "MSY24": {
+   "t": "Cryptographic Characterization of Quantum Advantage (IV-PoQ ⇔ classically-secure OWPuzz)",
+   "a": "Morimae, Shirakawa, Yamakawa",
+   "v": "STOC 2025",
+   "u": "https://arxiv.org/abs/2410.00499"
+  },
+  "BMM24": {
+   "t": "A New World in the Depths of Microcrypt: Separating OWSGs and Quantum Money from QEFID",
+   "a": "Behera, Malavolta, Morimae, Mour, Yamakawa",
+   "v": "EUROCRYPT 2025",
+   "u": "https://arxiv.org/abs/2410.03453"
+  },
+  "BCN24": {
+   "t": "Oracle Separation Between Quantum Commitments and Quantum One-wayness",
+   "a": "Bostanci, Chen, Nehoran",
+   "v": "EUROCRYPT 2025",
+   "u": "https://arxiv.org/abs/2410.03358"
+  },
+  "CGGH24": {
+   "t": "A Meta-Complexity Characterization of Quantum Cryptography",
+   "a": "Cavalar, Goldin, Gray, Hall",
+   "v": "EUROCRYPT 2025",
+   "u": "https://arxiv.org/abs/2410.04984"
+  },
+  "GMMY24": {
+   "t": "CountCrypt: Quantum Cryptography between QCMA and PP",
+   "a": "Goldin, Morimae, Mutreja, Yamakawa",
+   "v": "2024",
+   "u": "https://arxiv.org/abs/2410.14792"
+  },
+  "KT25": {
+   "t": "Founding Quantum Cryptography on Quantum Advantage, or, Towards Cryptography from #P-Hardness",
+   "a": "Khurana, Tomer",
+   "v": "STOC 2025",
+   "u": "https://eprint.iacr.org/2024/1490"
+  },
+  "MH24": {
+   "t": "How to Construct Random Unitaries",
+   "a": "Ma, Huang",
+   "v": "STOC 2025",
+   "u": "https://arxiv.org/abs/2410.10116"
+  },
+  "SZ25": {
+   "t": "On One-Shot Signatures, Quantum vs Classical Binding, and Obfuscating Permutations",
+   "a": "Shmueli, Zhandry",
+   "v": "CRYPTO 2025",
+   "u": "https://eprint.iacr.org/2025/486"
+  },
+  "GLMY25": {
+   "t": "Black-Box Separation Between Pseudorandom Unitaries, Isometries, and Function-Like State Generators",
+   "a": "Gulati, Lin, Morimae, Yamada",
+   "v": "2025",
+   "u": "https://arxiv.org/abs/2510.04486"
+  },
+  "HHM25": {
+   "t": "Quantum Distribution Learning Hardness ⇔ One-Way Puzzles",
+   "a": "Hiroka, Hsieh, Morimae",
+   "v": "2025",
+   "u": "https://scholar.google.com/scholar?q=quantum+distribution+learning+one-way+puzzles+Hiroka+Morimae"
+  },
+  "Aar09": {
+   "t": "Quantum Copy-Protection and Quantum Money",
+   "a": "Aaronson",
+   "v": "CCC 2009",
+   "u": "https://scholar.google.com/scholar?q=Quantum+copy-protection+and+quantum+money+Aaronson"
+  },
+  "BL20": {
+   "t": "Uncloneable Quantum Encryption via Oracles",
+   "a": "Broadbent, Lord",
+   "v": "TQC 2020",
+   "u": "https://scholar.google.com/scholar?q=Uncloneable+quantum+encryption+via+oracles+Broadbent+Lord"
+  }
+ },
+ "nodes": [
+  {
+   "id": "pqOWF",
+   "label": "pqOWF",
+   "sub": "post-quantum one-way functions",
+   "x": 340,
+   "y": 140,
+   "w": 120,
+   "world": 0,
+   "eli5": "A recipe that is easy to run forwards but practically impossible to run backwards — even for a quantum computer. Mixing paint: combining colors is easy; un-mixing is hopeless. These power essentially all of classical cryptography, and this zoo is about what survives if they die.",
+   "formal": "A function <span class='m'>f: {0,1}* → {0,1}*</span> computable in (classical) polynomial time such that for every QPT adversary <span class='m'>A</span> (with non-uniform quantum advice), <span class='m'>Pr<sub>x←{0,1}<sup>n</sup></sub>[ f(A(1<sup>n</sup>, f(x))) = f(x) ] ≤ negl(n)</span>. 'Post-quantum' = the inverter is quantum, the function is classical.",
+   "papers": [
+    "Kre21",
+    "KQST23",
+    "MY23"
+   ],
+   "note": "Top of the zoo. Kretschmer-style oracle worlds [Kre21, KQST23] give strong evidence that everything below can exist even when pqOWFs (and even NP-hardness) fail — this is why Microcrypt is believed to be a genuinely separate world."
+  },
+  {
+   "id": "pqPRF",
+   "label": "pqPRG / pqPRF",
+   "sub": "post-quantum pseudorandomness",
+   "x": 340,
+   "y": 278,
+   "w": 160,
+   "world": 0,
+   "eli5": "Classical machines that stretch a short secret seed into unboundedly much randomness-looking data (PRG) or into an entire random-looking function (PRF), fooling quantum distinguishers. Classically these are exactly as strong as one-way functions — the equivalence carries over post-quantumly.",
+   "formal": "pqPRG: deterministic poly-time <span class='m'>G:{0,1}<sup>n</sup>→{0,1}<sup>n+s</sup></span> with <span class='m'>G(U<sub>n</sub>) ≈<sub>c</sub> U<sub>n+s</sub></span> against QPT distinguishers. pqPRF: keyed family <span class='m'>{f<sub>k</sub>}</span> indistinguishable from a random function under (quantum-accessible) queries [Zha12]. Equivalent to pqOWF via [HILL99] + [GGM86] (both proofs quantize).",
+   "papers": [
+    "HILL99",
+    "GGM86",
+    "Zha12"
+   ],
+   "note": "Included because every construction 'from pqOWF' in this zoo really starts from a pqPRG/pqPRF."
+  },
+  {
+   "id": "QCCCPKE",
+   "label": "QCCC PKE",
+   "sub": "public-key enc., classical channels",
+   "x": 620,
+   "y": 105,
+   "w": 130,
+   "world": 0,
+   "eli5": "Public-key encryption where Alice and Bob have quantum computers but may only ever exchange classical bits (the QCCC rule: Quantum Computation, Classical Communication). RSA's job, hopefully from quantum hardness weaker than OWFs.",
+   "formal": "A public-key scheme (Gen, Enc, Dec) with QPT algorithms but <em>classical</em> keys, ciphertexts and messages; IND-CPA-style security against QPT adversaries. The QCCC setting was isolated by [ACC22] and studied systematically in [CGG24].",
+   "papers": [
+    "ACC22",
+    "CGG24"
+   ],
+   "note": "Implies EV-OWPuzz [CGG24], hence lives in QuantuMania: a QCMA-style oracle breaks it."
+  },
+  {
+   "id": "PKECD",
+   "label": "PKE + cert. deletion",
+   "sub": "certified deletion",
+   "x": 900,
+   "y": 85,
+   "w": 165,
+   "world": 0,
+   "eli5": "Encryption where the receiver can later prove — with a classical certificate — that they truly deleted your ciphertext, after which not even unbounded computation reveals the message. Quantum states make deletion checkable because measuring destroys information.",
+   "formal": "PKE with a <span class='m'>Del</span> algorithm producing a classical certificate from the quantum ciphertext; if the certificate verifies, the plaintext becomes statistically hidden even given the secret key later. Publicly verifiable deletion from minimal assumptions: [KNY23].",
+   "papers": [
+    "KNY23",
+    "CGG24"
+   ],
+   "note": "The arrow into EV-OWPuzz is the [KNY23]-labeled edge of the CGG24 figure."
+  },
+  {
+   "id": "EVOWPuzz",
+   "label": "EV-OWPuzz",
+   "sub": "efficiently verifiable one-way puzzles",
+   "x": 770,
+   "y": 320,
+   "w": 155,
+   "world": 0,
+   "eli5": "A one-way puzzle (see OWPuzz) where checking a proposed answer is fast. Like a sudoku: hard to solve, quick to check. That word 'efficiently' is a huge deal — it pushes the primitive up into QuantuMania, and CGG24 proved OWPuzz alone can never give it to you black-box.",
+   "formal": "A pair (Samp, Ver): QPT <span class='m'>Samp(1<sup>n</sup>)</span> outputs classical <span class='m'>(puzz, key)</span>; <b>Ver is QPT</b>; correctness <span class='m'>Pr[Ver(puzz,key)=1] ≥ 1−negl</span>; security: every QPT <span class='m'>A</span> has <span class='m'>Pr[Ver(puzz, A(puzz))=1] ≤ negl(n)</span>. Introduced by [CGG24] as the central QuantuMania/QCCC primitive.",
+   "papers": [
+    "CGG24"
+   ],
+   "note": "A QCMA-style witness-search oracle inverts it (verification is efficient), so its existence implies BQP ≠ QCMA."
+  },
+  {
+   "id": "OSS",
+   "label": "One-Shot Signatures",
+   "sub": "sign once, key self-destructs",
+   "x": 1105,
+   "y": 130,
+   "w": 170,
+   "world": 0,
+   "eli5": "A signing key that works exactly once and then vanishes — impossible classically (just copy the key), possible quantumly via no-cloning. Powers blockchain-less cryptocurrency, quantum money with classical communication, and more.",
+   "formal": "[AGKZ20] A scheme where a (quantum) signing key for a classical verification key can produce a signature on one message, and no QPT adversary can output two valid message/signature pairs for the same verification key. Constructed relative to a classical oracle [AGKZ20] (proof repaired and strengthened via [SZ25], which builds OSS from indistinguishability obfuscation).",
+   "papers": [
+    "AGKZ20",
+    "SZ25"
+   ],
+   "note": "Everything here is classical-communication friendly; two signatures under one key would clone a 'lightning bolt', hence the arrow to Quantum Lightning."
+  },
+  {
+   "id": "Unclonable",
+   "label": "Unclonable Crypto",
+   "sub": "copy-protection · unclonable enc. · SSL",
+   "x": 1130,
+   "y": 330,
+   "w": 175,
+   "world": 0,
+   "eli5": "The frontier cabinet of the zoo: programs you can run but not copy (copy-protection), ciphertexts that can't be duplicated (unclonable encryption), software you can lease and provably return. All powered by no-cloning; most relations to the rest of the zoo are still open.",
+   "formal": "Umbrella for: quantum copy-protection [Aar09], unclonable encryption [BL20], secure software leasing, single-decryptor encryption, etc. Formal definitions vary per primitive; see the linked papers. Placement in QuantuMania is heuristic (these tend to have efficient verification/decryption structure).",
+   "papers": [
+    "Aar09",
+    "BL20",
+    "AGKZ20",
+    "Zha19"
+   ],
+   "note": "Deliberately drawn without arrows: black-box relations between unclonable primitives and the rest of the zoo are largely open problems — a good place to look for a thesis topic."
+  },
+  {
+   "id": "PRU",
+   "label": "PRU",
+   "sub": "pseudorandom unitaries",
+   "x": 320,
+   "y": 585,
+   "w": 95,
+   "world": 1,
+   "eli5": "A small keyed quantum circuit that no efficient test — even with oracle access — can tell from a completely random rotation of the whole state space (a Haar-random unitary). Ma & Huang finally built these from one-way functions in 2024.",
+   "formal": "A keyed family <span class='m'>{U<sub>k</sub>}</span> of QPT-implementable unitaries such that no QPT distinguisher with oracle access to <span class='m'>U<sub>k</sub></span> (k random) distinguishes it from a Haar-random unitary, except with negligible advantage. Constructed from pqOWF via the PFC ensemble [MH24].",
+   "papers": [
+    "MH24",
+    "Kre21",
+    "JLS18"
+   ],
+   "note": "PRU ⇒ PRI ⇒ PRFS ⇒ PRS; converses are ruled out black-box [GLMY25]. Kretschmer's oracle [Kre21] has PRUs while BQP = QMA."
+  },
+  {
+   "id": "PRI",
+   "label": "PRI",
+   "sub": "pseudorandom isometries",
+   "x": 475,
+   "y": 585,
+   "w": 90,
+   "world": 1,
+   "eli5": "Like a PRU but the circuit is allowed to grow the state: n qubits in, n+m qubits out, still indistinguishable from a Haar-random embedding. Sits strictly between pseudorandom unitaries and pseudorandom states.",
+   "formal": "[AGKL24] A QPT family mapping n-qubit states to (n+m)-qubit states isometrically, such that q-fold access on inputs from a class 𝒬 is computationally indistinguishable from a q-fold Haar isometry. Constructed from pqOWF for interesting 𝒬 [AGKL24].",
+   "papers": [
+    "AGKL24",
+    "GLMY25"
+   ],
+   "note": ""
+  },
+  {
+   "id": "QCCCKE",
+   "label": "QCCC KE",
+   "sub": "key exchange, classical channels",
+   "x": 655,
+   "y": 570,
+   "w": 120,
+   "world": 1,
+   "eli5": "Two quantum computers agree on a secret key while shouting only classical messages across the room; an eavesdropper who heard everything still can't get the key. Diffie–Hellman's job from (hopefully) weaker-than-OWF quantum hardness.",
+   "formal": "An interactive protocol between QPT Alice and Bob with <em>classical transcripts</em>; both output the same key w.h.p.; for any QPT eavesdropper the key is indistinguishable from uniform given the transcript. [ACC22] give evidence it needs more than a quantum random oracle; [CGG24] show it implies OWPuzz but is black-box separated from EV-OWPuzz.",
+   "papers": [
+    "ACC22",
+    "CGG24"
+   ],
+   "note": ""
+  },
+  {
+   "id": "QCCCCom",
+   "label": "QCCC Commitments",
+   "sub": "commitments, classical channels",
+   "x": 905,
+   "y": 565,
+   "w": 175,
+   "world": 1,
+   "eli5": "A digital sealed envelope implemented with only classical messages between two quantum parties: commit now (hiding), can't change it later (binding).",
+   "formal": "A commitment protocol with QPT parties and classical communication satisfying computational hiding and binding against QPT adversaries. [CGG24] prove QCCC commitments imply OWPuzz and are black-box separated from EV-OWPuzz.",
+   "papers": [
+    "CGG24"
+   ],
+   "note": ""
+  },
+  {
+   "id": "TQKD",
+   "label": "2QKD",
+   "sub": "two-message key distribution",
+   "x": 740,
+   "y": 675,
+   "w": 100,
+   "world": 1,
+   "eli5": "Quantum key distribution compressed to just two messages — as few rounds as classical key exchange — with everlasting security: once the protocol ends, even a future all-powerful computer can't recover the key.",
+   "formal": "A key-exchange protocol using quantum communication with only two messages, achieving everlasting security, from pqOWF via robust quantum PKE [MW24]; a related route via tamper-resilient quantum public keys [KMNY24].",
+   "papers": [
+    "MW24",
+    "KMNY24"
+   ],
+   "note": ""
+  },
+  {
+   "id": "QLight",
+   "label": "Quantum Lightning",
+   "sub": "",
+   "x": 1120,
+   "y": 585,
+   "w": 150,
+   "world": 1,
+   "eli5": "Quantum money on hard mode: no one — not even the mint itself — can produce two banknotes with the same serial number. Zhandry: lightning never strikes the same state twice.",
+   "formal": "A generation procedure producing states with serial numbers such that no QPT adversary (even a malicious generator) can output <em>two</em> states both passing verification with the same serial number, except with negligible probability [Zha19].",
+   "papers": [
+    "Zha19"
+   ],
+   "note": "Implies public-key quantum money mini-schemes, hence (via state puzzles) OWPuzz and commitments [KT25]."
+  },
+  {
+   "id": "QMoney",
+   "label": "Quantum Money",
+   "sub": "public-key mini-scheme",
+   "x": 1120,
+   "y": 705,
+   "w": 150,
+   "world": 1,
+   "eli5": "Unforgeable cash made of quantum states: a bill |ψₛ⟩ with public serial number s that anyone can verify but no one can copy — the no-cloning theorem as a bank vault.",
+   "formal": "A mini-scheme [AC12]: QPT <span class='m'>Gen</span> outputs <span class='m'>(s, |ψ<sub>s</sub>⟩)</span>; QPT <span class='m'>Ver(s, ·)</span> accepts the honest bill w.h.p.; no QPT adversary given one bill produces two states both accepted with serial s. Since cloning would only require synthesizing |ψ<sub>s</sub>⟩ from s, every mini-scheme is a state puzzle [KT25, Cor 1.1].",
+   "papers": [
+    "AC12",
+    "Zha19",
+    "KT25"
+   ],
+   "note": ""
+  },
+  {
+   "id": "PRFS",
+   "label": "PRFS",
+   "sub": "pseudorandom function-like states",
+   "x": 420,
+   "y": 690,
+   "w": 110,
+   "world": 1,
+   "eli5": "The PRF of the quantum world: a keyed machine that, for each classical input x, produces a state |φ_{k,x}⟩ — and the whole collection looks like independently Haar-random states. Strong enough to run symmetric-key crypto without one-way functions.",
+   "formal": "A QPT generator <span class='m'>G(k,x) → |φ<sub>k,x</sub>⟩</span> such that for any poly-many (possibly adversarial, and in stronger variants superposition) inputs, the outputs are computationally indistinguishable from i.i.d. Haar-random states [AQY22, AGQY22].",
+   "papers": [
+    "AQY22",
+    "AGQY22",
+    "GLMY25"
+   ],
+   "note": ""
+  },
+  {
+   "id": "PRSG",
+   "label": "PRSG (PRS)",
+   "sub": "pseudorandom state generators",
+   "x": 300,
+   "y": 800,
+   "w": 130,
+   "world": 1,
+   "eli5": "A keyed machine spitting out quantum states that look, to any efficient observer holding many copies, exactly like fresh random noise states. The quantum cousin of a pseudorandom generator — and it can exist even in worlds where one-way functions don't.",
+   "formal": "A QPT generator <span class='m'>G: k ↦ |φ<sub>k</sub>⟩</span> (n-bit key, m-qubit state) such that for every polynomial <span class='m'>t</span> and QPT distinguisher, <span class='m'>|φ<sub>k</sub>⟩<sup>⊗t(n)</sup></span> (random k) is computationally indistinguishable from <span class='m'>|ψ⟩<sup>⊗t(n)</sup></span> with <span class='m'>|ψ⟩</span> Haar-random [JLS18].",
+   "papers": [
+    "JLS18",
+    "BS19",
+    "Kre21",
+    "AQY22",
+    "MY22"
+   ],
+   "note": "Implies OWSG, 1-PRS, private quantum money, one-time signatures and commitments. Breakable with a PP oracle ⇒ CountCrypt."
+  },
+  {
+   "id": "QDS",
+   "label": "Quantum Signatures",
+   "sub": "one-time, quantum keys",
+   "x": 150,
+   "y": 800,
+   "w": 165,
+   "world": 1,
+   "eli5": "Digital signatures whose verification keys are quantum states, buildable from pseudorandom states alone (no OWFs!). But if you insist on classical verification keys, PRS provably can't get you there black-box.",
+   "formal": "One-time secure digital signatures with quantum verification keys, from PRS [MY22] (Lamport-style with |φ<sub>k</sub>⟩ as the public key). Black-box separation for classical verification keys: [CM24].",
+   "papers": [
+    "MY22",
+    "CM24"
+   ],
+   "note": ""
+  },
+  {
+   "id": "OWSG",
+   "label": "OWSG",
+   "sub": "one-way state generators",
+   "x": 365,
+   "y": 915,
+   "w": 110,
+   "world": 1,
+   "eli5": "A quantum one-way function: classical key in, quantum state out, and even holding many copies of the state you can't find a key that regenerates it. Khurana–Tomer showed this quantum one-wayness already buys you commitments.",
+   "formal": "QPT <span class='m'>Gen(k) → |ψ<sub>k</sub>⟩</span> (pure in [MY22], generalized in [MY24]) with verification <span class='m'>Ver(k′, |ψ<sub>k</sub>⟩)</span>: for every QPT <span class='m'>A</span> and polynomial <span class='m'>t</span>, <span class='m'>Pr[ Ver(k′,|ψ<sub>k</sub>⟩)=1 : k′ ← A(|ψ<sub>k</sub>⟩<sup>⊗t</sup>) ] ≤ negl(n)</span>.",
+   "papers": [
+    "MY24",
+    "MY22",
+    "KT24",
+    "BJ24",
+    "CGGHLP23"
+   ],
+   "note": "Pure-state OWSG ⇒ OWPuzz ⇒ commitments [KT24]. But general OWSG sit strictly above commitments in the black-box world: [BCN24], [BMM24]."
+  },
+  {
+   "id": "PrivQM",
+   "label": "Private Quantum Money",
+   "sub": "secret-key verification",
+   "x": 155,
+   "y": 925,
+   "w": 175,
+   "world": 1,
+   "eli5": "Quantum cash where only the bank (holding the secret key) can verify bills — Wiesner's original 1970s idea. Buildable from pseudorandom states, so it needs no one-way functions.",
+   "formal": "A scheme (Gen, Ver) with secret key k: bills are states verified by the keyed Ver; no QPT counterfeiter given q bills produces q+1 states all accepted. Construction from PRS: [JLS18].",
+   "papers": [
+    "JLS18"
+   ],
+   "note": ""
+  },
+  {
+   "id": "SVOWSG",
+   "label": "SV-OWSG",
+   "sub": "statistically-verifiable OWSG",
+   "x": 460,
+   "y": 1030,
+   "w": 135,
+   "world": 1,
+   "eli5": "One-way state generators whose verification is a statistical (not computational) property. Batra–Jain nailed their place in the zoo exactly: they are the same thing as quantum bit commitments.",
+   "formal": "OWSG whose verification accepts k′ iff |ψ<sub>k′</sub>⟩ is statistically close to |ψ<sub>k</sub>⟩ (verification defined via the states themselves rather than an efficient circuit). [BJ24]: SV-OWSG exist ⇔ quantum bit commitments exist.",
+   "papers": [
+    "BJ24"
+   ],
+   "note": "Strictly speaking the equivalence crosses the CountCrypt/NanoCrypt line: SV-OWSG inherit commitments' unknown PP-breakability. Its placement here follows the OWSG family."
+  },
+  {
+   "id": "StatePuzz",
+   "label": "State Puzzles",
+   "sub": "",
+   "x": 660,
+   "y": 905,
+   "w": 130,
+   "world": 1,
+   "eli5": "A public classical challenge s hides a secret quantum state |ψₛ⟩ that nobody can cook up from s alone. The mirror image of OWSG (there: quantum challenge, classical answer; here: classical challenge, quantum answer). Khurana–Tomer proved these are exactly as strong as one-way puzzles.",
+   "formal": "[KT25, Def 7.1] A QPT generator <span class='m'>G(1<sup>n</sup>)</span> outputs <span class='m'>(s, |ψ<sub>s</sub>⟩)</span> such that for every QPT adversary <span class='m'>A</span> with non-uniform quantum advice: <span class='m'>E<sub>(s,|ψ<sub>s</sub>⟩)←G, ρ←A(s)</sub>[ Tr(|ψ<sub>s</sub>⟩⟨ψ<sub>s</sub>| ρ) ] ≤ negl(n)</span>. The ε-weak variant only requires overlap ≤ 1−ε; weak and strong are equivalent [KT25, Thm 1.6].",
+   "papers": [
+    "KT25"
+   ],
+   "note": "Implied by quantum money & lightning; equivalent to OWPuzz [KT25, Thm 1.5 / Thm 7.1]."
+  },
+  {
+   "id": "OWPuzz",
+   "label": "OWPuzz",
+   "sub": "one-way puzzles",
+   "x": 820,
+   "y": 1010,
+   "w": 130,
+   "world": 1,
+   "eli5": "A quantum machine prints a puzzle and its answer, both classical. Given only the puzzle, no efficient quantum algorithm can find an acceptable answer — but nobody may be able to CHECK answers efficiently either (verification can be wildly inefficient). This 'search hardness without efficient verification' is the workhorse of CountCrypt: equivalent to state puzzles, to quantum-advantage-style hardness, to meta-complexity hardness — and it builds commitments.",
+   "formal": "[KT24] A pair (Samp, Ver): QPT <span class='m'>Samp(1<sup>n</sup>)</span> outputs classical <span class='m'>(puzz, key)</span>; <span class='m'>Ver</span> is an <em>arbitrary (possibly inefficient)</em> predicate. Correctness: <span class='m'>Pr[Ver(puzz,key)=1] ≥ 1−negl(n)</span>. Security: for every QPT <span class='m'>A</span> with non-uniform quantum advice, <span class='m'>Pr[Ver(puzz, A(puzz))=1] ≤ negl(n)</span>. Distributional and weak variants amplify to this [KT25, CGG24].",
+   "papers": [
+    "KT24",
+    "CGG24",
+    "KT25",
+    "CGGH24",
+    "GMMY24"
+   ],
+   "note": "Well-behaved: combiners, amplification and a universal construction [CGG24]. A #P/PP oracle breaks it, so OWPuzz ⇒ BQP ≠ PP: squarely CountCrypt."
+  },
+  {
+   "id": "csOWPuzz",
+   "label": "cs-OWPuzz",
+   "sub": "classically-secure one-way puzzles",
+   "x": 1070,
+   "y": 1115,
+   "w": 170,
+   "world": 1,
+   "eli5": "One-way puzzles that only need to fool CLASSICAL attackers. Sounds like a weakening — it is — but it is precisely the cryptographic content of 'quantum advantage': these exist if and only if inefficient-verifier proofs of quantumness do.",
+   "formal": "[MSY24] A one-way puzzle (Samp QPT, Ver arbitrary) whose security holds against all PPT (classical) adversaries: <span class='m'>Pr[Ver(puzz, A(puzz))=1] ≤ negl(n)</span> for PPT A. Not known to imply commitments or other 'useful' crypto — its application is quantum advantage itself.",
+   "papers": [
+    "MSY24"
+   ],
+   "note": ""
+  },
+  {
+   "id": "IVPoQ",
+   "label": "IV-PoQ / IV-OWF",
+   "sub": "inefficient-verifier proofs of quantumness",
+   "x": 1090,
+   "y": 1225,
+   "w": 190,
+   "world": 1,
+   "eli5": "A conversation in which a quantum computer convinces a classical skeptic it truly did something classically impossible — where the final audit of the transcript is allowed to be slow. Morimae–Shirakawa–Yamakawa proved this kind of quantum advantage is EXACTLY the same as classically-secure one-way puzzles, with inefficiently-verifiable one-way functions (IV-OWF) as the bridge.",
+   "formal": "An interactive protocol between a QPT prover and a PPT verifier, plus an inefficient final verification of the transcript: completeness for the honest quantum prover; soundness: every PPT cheating prover is rejected w.h.p. [MSY24]: IV-PoQ ⇔ cs-OWPuzz, via IV-OWF (one-way functions with inefficient verification of preimages).",
+   "papers": [
+    "MSY24",
+    "MY23"
+   ],
+   "note": "Settles what quantum advantage means cryptographically. First QCCC application of one-way puzzles, answering an open question of [CGG24]."
+  },
+  {
+   "id": "Meta",
+   "label": "Quantum advantage / GapK hardness",
+   "sub": "#P conjectures · meta-complexity",
+   "x": 270,
+   "y": 1160,
+   "w": 225,
+   "world": 1,
+   "eli5": "Three different mountains that turn out to be the same mountain as OWPuzz: (1) it's #P-hard to estimate output probabilities of quantum experiments like BosonSampling/RCS [KT25]; (2) Kolmogorov complexity (GapK) is hard on average over quantum-samplable strings [CGGH24]; (3) some quantum sampling can't be done pseudo-deterministically [KT25]. Break any of these ⇔ break one-way puzzles.",
+   "formal": "[KT25, Thm 1.1] Under Assumption 1 (average-case hardness of (1±1/poly)-multiplicatively approximating output probabilities of quantum circuits) plus <span class='m'>P<sup>#P</sup> ⊄ ioBQP/qpoly</span>, OWPuzz and quantum bit commitments exist. [CGGH24]: OWPuzz ⇔ GapK weakly average-case hard over some quantum-samplable distribution. [KT25, Thm 1.3]: a quantumly-samplable but not pseudo-deterministically-samplable distribution ⇒ OWPuzz. [HHM25]: OWPuzz ⇔ hardness of proper quantum distribution learning.",
+   "papers": [
+    "KT25",
+    "CGGH24",
+    "GMMY24",
+    "HHM25"
+   ],
+   "note": "This is the sense in which Microcrypt is 'real': it hangs off #P-hardness, not one-way functions."
+  },
+  {
+   "id": "1PRS",
+   "label": "1-PRSG",
+   "sub": "single-copy pseudorandom states",
+   "x": 330,
+   "y": 1400,
+   "w": 120,
+   "world": 2,
+   "eli5": "Pseudorandom states that only promise to fool someone holding ONE copy (the state must be longer than the key, or it's trivial). One copy is enough to build commitments — yet provably NOT enough to rebuild full many-copy pseudorandomness black-box.",
+   "formal": "A QPT generator <span class='m'>k ↦ |φ<sub>k</sub>⟩</span> with output length <span class='m'>m(n) &gt; n</span> such that a single copy <span class='m'>|φ<sub>k</sub>⟩</span> is computationally indistinguishable from a single Haar-random state [CCS24, AGL24].",
+   "papers": [
+    "CCS24",
+    "AGL24",
+    "MY22"
+   ],
+   "note": "Constructible from a single Haar random state oracle [CCS24]; black-box separated from PRS [CCS24, AGL24] and from QCCC crypto/OWPuzz in the common Haar state model [AGL24]. Not known to break with a PP oracle → NanoCrypt."
+  },
+  {
+   "id": "QBC",
+   "label": "QBC",
+   "sub": "quantum bit commitments",
+   "x": 800,
+   "y": 1380,
+   "w": 110,
+   "world": 2,
+   "eli5": "The quantum sealed envelope: commit now, reveal later; the receiver learns nothing early (hiding), you can't swap the bit (binding). The load-bearing wall of quantum crypto — equivalent to EFI, enough for OT and MPC. LMW even showed commitments can survive adversaries armed with one query to ANY oracle: they may not need 'complexity assumptions' of the usual kind at all.",
+   "formal": "Canonical form [Yan22]: a QPT unitary <span class='m'>Q<sub>b</sub></span> on registers (C,R); commit = send C of <span class='m'>Q<sub>b</sub>|0⟩</span>; reveal = send R and b. Hiding: <span class='m'>Tr<sub>R</sub>(Q<sub>0</sub>|0⟩⟨0|Q<sub>0</sub><sup>†</sup>) ≈<sub>c</sub> Tr<sub>R</sub>(Q<sub>1</sub>…)</span>. Binding: honest/sum-binding; all flavors interconvert [Yan22]. Equivalent to EFI pairs [BCQ23, Yan22].",
+   "papers": [
+    "Yan22",
+    "BCQ23",
+    "MY22",
+    "KT24",
+    "LMW24",
+    "BCN24"
+   ],
+   "note": "Everything in CountCrypt above flows down into this box; nothing is known to flow back up, and [BCN24]/[BMM24] prove some directions can't (black-box)."
+  },
+  {
+   "id": "EFI",
+   "label": "EFI",
+   "sub": "EFI pairs of states",
+   "x": 625,
+   "y": 1495,
+   "w": 100,
+   "world": 2,
+   "eli5": "Two quantum soups that are chemically completely different (statistically far) yet no efficient taster can tell apart (computationally indistinguishable), both Efficiently cookable. Brakerski–Canetti–Qian distilled these as the minimal 'hard juice' of quantum cryptography: EFI ⇔ commitments ⇔ OT ⇔ MPC ⇔ nontrivial zero-knowledge.",
+   "formal": "[BCQ23] An ensemble <span class='m'>{(ρ<sub>0</sub><sup>n</sup>, ρ<sub>1</sub><sup>n</sup>)}</span> of mixed states: (E) both QPT-samplable from (1<sup>n</sup>, b); (F) <span class='m'>TD(ρ<sub>0</sub><sup>n</sup>, ρ<sub>1</sub><sup>n</sup>) ≥ 1/poly(n)</span> (amplifiable); (I) computationally indistinguishable to QPT distinguishers.",
+   "papers": [
+    "BCQ23",
+    "Yan22",
+    "KT24",
+    "CGG24"
+   ],
+   "note": "Distinguishing two efficiently-samplable states is not known to lie in PP — exactly why EFI sits in NanoCrypt and could survive even BQP = PP."
+  },
+  {
+   "id": "QEFID",
+   "label": "QEFID",
+   "sub": "EFI with classical outputs",
+   "x": 950,
+   "y": 1510,
+   "w": 110,
+   "world": 2,
+   "eli5": "EFI pairs where the samples are ordinary classical strings (produced by quantum samplers). Classically this notion is equivalent to one-way functions; quantumly it defines its own 'new world in the depths of Microcrypt' — one where quantum one-wayness and quantum money provably don't follow.",
+   "formal": "[BMM24] A pair of QPT-samplable distributions over <em>classical strings</em> that are statistically far but computationally indistinguishable (the quantum-sampler analogue of Goldreich's EFID pairs).",
+   "papers": [
+    "BMM24",
+    "KT24"
+   ],
+   "note": "The [KT24]/[CGG24] construction of EFI from OWPuzz actually outputs classical distributions, i.e. OWPuzz ⇒ QEFID."
+  },
+  {
+   "id": "SKE",
+   "label": "Quantum SKE / MACs",
+   "sub": "symmetric crypto from PRFS",
+   "x": 320,
+   "y": 1585,
+   "w": 170,
+   "world": 2,
+   "eli5": "Everyday symmetric-key tools — encryption with keys shorter than messages, message authentication, garbling — rebuilt on pseudorandom states instead of one-way functions.",
+   "formal": "CPA-secure symmetric-key encryption (with quantum ciphertexts) whose key is shorter than the total message length, plus one-time MAC-style authentication, constructed from PRS/PRFS [AQY22, AGQY22, MY22].",
+   "papers": [
+    "AQY22",
+    "AGQY22",
+    "MY22"
+   ],
+   "note": "World placement is indicative: with quantum ciphertexts, PP-breakability is subtle, so it is drawn on the NanoCrypt side."
+  },
+  {
+   "id": "MPC",
+   "label": "MPC / OT",
+   "sub": "secure computation · EFI ⋈ commitments",
+   "x": 650,
+   "y": 1660,
+   "w": 135,
+   "world": 2,
+   "eli5": "The grand prize: strangers jointly compute on secret inputs (millionaires comparing wealth without revealing it). Classically this needs OWF-and-more; quantumly, commitments/EFI alone suffice.",
+   "formal": "Oblivious transfer and general secure multiparty computation against QPT adversaries. From commitments: [BCKM21], [GLSV21]. Equivalence with EFI/commitments (for the relevant flavors): [BCQ23].",
+   "papers": [
+    "BCQ23",
+    "BCKM21",
+    "GLSV21"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ZK",
+   "label": "Zero-Knowledge",
+   "sub": "nontrivial computational ZK",
+   "x": 950,
+   "y": 1660,
+   "w": 150,
+   "world": 2,
+   "eli5": "Proving you know a secret without revealing anything about it. BCQ showed that having any nontrivial computational zero-knowledge at all is yet another face of the same coin as EFI and commitments.",
+   "formal": "[BCQ23] EFI pairs exist iff there are computational zero-knowledge protocols for (hard-on-average) nontrivial languages in the QIP-style classes they consider — ZK is another member of the EFI equivalence class.",
+   "papers": [
+    "BCQ23"
+   ],
+   "note": ""
+  }
+ ],
+ "edges": [
+  {
+   "f": "pqOWF",
+   "t": "pqPRF",
+   "type": "eqv",
+   "refs": [
+    "HILL99",
+    "GGM86",
+    "Zha12"
+   ],
+   "c": 18,
+   "s": "pqOWF ⇔ pqPRG ⇔ pqPRF",
+   "d": "The classical equivalences carry over: [HILL99] builds PRGs from any OWF, [GGM86] builds PRFs from PRGs, and Zhandry [Zha12] proves GGM remains secure against quantum-accessible queries. Conversely a PRG/PRF is trivially one-way."
+  },
+  {
+   "f": "pqOWF",
+   "t": "PRSG",
+   "type": "imp",
+   "refs": [
+    "JLS18",
+    "BS19"
+   ],
+   "c": -60,
+   "s": "pqOWF ⇒ PRSG",
+   "d": "Pseudorandom states from post-quantum one-way functions: apply a quantum-secure PRF inside the phases of a uniform superposition. [JLS18] (CRYPTO 2018) give the construction; [BS19] simplify to binary phases and scalable states."
+  },
+  {
+   "f": "pqOWF",
+   "t": "PRU",
+   "type": "imp",
+   "refs": [
+    "MH24"
+   ],
+   "c": -25,
+   "s": "pqOWF ⇒ PRU",
+   "d": "Ma–Huang [MH24] construct pseudorandom unitaries from any quantum-secure PRF (hence from pqOWF) via the PFC (permutation–function–Clifford) ensemble, resolving the central open problem of quantum pseudorandomness since [JLS18]."
+  },
+  {
+   "f": "pqOWF",
+   "t": "PRI",
+   "type": "imp",
+   "refs": [
+    "AGKL24"
+   ],
+   "c": -5,
+   "s": "pqOWF ⇒ PRI",
+   "d": "[AGKL24] (EUROCRYPT 2024) construct Q-secure pseudorandom isometries from post-quantum one-way functions for several interesting input classes Q."
+  },
+  {
+   "f": "pqOWF",
+   "t": "EVOWPuzz",
+   "type": "imp",
+   "refs": [
+    "CGG24"
+   ],
+   "c": -15,
+   "s": "pqOWF ⇒ EV-OWPuzz",
+   "d": "Immediate: sample x, output puzzle f(x) with key x; verification recomputes f. Recorded in [CGG24, Fig. 1], which positions EV-OWPuzz as the primitive implied by essentially all of QuantuMania."
+  },
+  {
+   "f": "pqOWF",
+   "t": "TQKD",
+   "type": "imp",
+   "refs": [
+    "MW24",
+    "KMNY24"
+   ],
+   "c": 40,
+   "s": "pqOWF ⇒ 2QKD",
+   "d": "Malavolta–Walter [MW24] build robust quantum PKE from pqOWF and derive a two-message QKD protocol with everlasting security (CRYPTO 2024). Kitagawa–Morimae–Nishimaki–Yamakawa [KMNY24] achieve quantum PKE with tamper-resilient public keys from OWFs over untrusted channels."
+  },
+  {
+   "f": "QCCCPKE",
+   "t": "EVOWPuzz",
+   "type": "imp",
+   "refs": [
+    "CGG24"
+   ],
+   "c": 0,
+   "s": "QCCC PKE ⇒ EV-OWPuzz",
+   "d": "[CGG24]: QCCC public-key encryption yields efficiently verifiable one-way puzzles — encrypt a random message; the puzzle is (pk, ct), the key is the message; decryption gives efficient verification."
+  },
+  {
+   "f": "PKECD",
+   "t": "EVOWPuzz",
+   "type": "imp",
+   "refs": [
+    "KNY23",
+    "CGG24"
+   ],
+   "c": 0,
+   "s": "PKE with certified deletion ⇒ EV-OWPuzz",
+   "d": "The [KNY23]-labeled arrow of [CGG24, Fig. 1]: the Kitagawa–Nishimaki–Yamakawa publicly-verifiable-deletion scheme gives an efficiently verifiable one-way puzzle."
+  },
+  {
+   "f": "OSS",
+   "t": "QLight",
+   "type": "imp",
+   "refs": [
+    "AGKZ20"
+   ],
+   "c": 25,
+   "s": "One-Shot Signatures ⇒ Quantum Lightning (unclonability)",
+   "d": "[AGKZ20]: a one-shot signing key is an unclonable object — producing two valid signatures under one verification key would contradict one-shotness — yielding lightning-style unclonability and quantum money with classical communication. [SZ25] repair and strengthen the original oracle construction, building OSS from indistinguishability obfuscation."
+  },
+  {
+   "f": "EVOWPuzz",
+   "t": "OWPuzz",
+   "type": "imp",
+   "refs": [
+    "CGG24"
+   ],
+   "c": 115,
+   "s": "EV-OWPuzz ⇒ OWPuzz",
+   "d": "Trivial: forget that the verifier is efficient. The interesting content is that the converse fails black-box (see the red arrow from OWPuzz)."
+  },
+  {
+   "f": "QCCCKE",
+   "t": "OWPuzz",
+   "type": "imp",
+   "refs": [
+    "CGG24"
+   ],
+   "c": 25,
+   "s": "QCCC KE ⇒ OWPuzz",
+   "d": "One of the new arrows of [CGG24]: any QCCC key-exchange protocol yields a one-way puzzle (puzzle = transcript, key = shared key; possibly-inefficient verification checks consistency). See also [KT24, §'Local/Hybrid quantum cryptography'] for the general 'QCCC ⇒ OWPuzz' phenomenon."
+  },
+  {
+   "f": "QCCCCom",
+   "t": "OWPuzz",
+   "type": "imp",
+   "refs": [
+    "CGG24"
+   ],
+   "c": -15,
+   "s": "QCCC Commitments ⇒ OWPuzz",
+   "d": "New arrow of [CGG24]: QCCC commitments imply one-way puzzles. Together with the separation from EV-OWPuzz, this pins QCCC commitments strictly between the two puzzle notions."
+  },
+  {
+   "f": "QLight",
+   "t": "QMoney",
+   "type": "imp",
+   "refs": [
+    "Zha19"
+   ],
+   "c": 0,
+   "s": "Quantum Lightning ⇒ Quantum Money",
+   "d": "Zhandry [Zha19]: lightning security (no one can make two bills with the same serial, even the mint) is stronger than mini-scheme security (a counterfeiter given one honest bill can't make two)."
+  },
+  {
+   "f": "QMoney",
+   "t": "StatePuzz",
+   "type": "imp",
+   "refs": [
+    "KT25"
+   ],
+   "c": 20,
+   "s": "Quantum Money ⇒ State Puzzles",
+   "d": "[KT25, Cor 1.1 / Cor 7.3]: a mini-scheme (s, |ψ_s⟩) is already a state puzzle — if you could synthesize |ψ_s⟩ from s you could clone banknotes. Hence quantum money implies one-way puzzles and quantum bit commitments."
+  },
+  {
+   "f": "PRU",
+   "t": "PRI",
+   "type": "imp",
+   "refs": [
+    "AGKL24",
+    "GLMY25"
+   ],
+   "c": -18,
+   "s": "PRU ⇒ PRI",
+   "d": "A pseudorandom unitary is a pseudorandom isometry (append ancillas appropriately); the hierarchy PRU ⇒ PRI ⇒ PRFS is laid out in [AGKL24] and [GLMY25]."
+  },
+  {
+   "f": "PRI",
+   "t": "PRFS",
+   "type": "imp",
+   "refs": [
+    "AGKL24",
+    "GLMY25"
+   ],
+   "c": -15,
+   "s": "PRI ⇒ PRFS",
+   "d": "Pseudorandom isometries yield pseudorandom function-like state generators [AGKL24]; [GLMY25] treat this as the standard hierarchy and rule out its black-box reversal."
+  },
+  {
+   "f": "PRFS",
+   "t": "PRSG",
+   "type": "imp",
+   "refs": [
+    "AQY22"
+   ],
+   "c": -12,
+   "s": "PRFS ⇒ PRSG",
+   "d": "Fix any single input x: a pseudorandom function-like state generator restricted to one input is a pseudorandom state generator [AQY22]."
+  },
+  {
+   "f": "PRFS",
+   "t": "SKE",
+   "type": "imp",
+   "refs": [
+    "AQY22",
+    "AGQY22"
+   ],
+   "c": 215,
+   "s": "PRFS ⇒ Quantum SKE / MACs",
+   "d": "[AQY22] build CPA-secure symmetric encryption with short keys, one-time authentication and garbling from pseudorandom (function-like) states; [AGQY22] refine the PRFS definitions and applications."
+  },
+  {
+   "f": "PRSG",
+   "t": "OWSG",
+   "type": "imp",
+   "refs": [
+    "MY24",
+    "CGGHLP23"
+   ],
+   "c": 0,
+   "s": "PRSG ⇒ OWSG",
+   "d": "[MY22/MY24] (One-Wayness in Quantum Cryptography): pseudorandom states with enough stretch give one-way state generators. [CGGHLP23] push this to much weaker forms of pseudorandomness, mapping exactly how little still yields quantum one-wayness."
+  },
+  {
+   "f": "PRSG",
+   "t": "1PRS",
+   "type": "imp",
+   "refs": [
+    "CCS24"
+   ],
+   "c": -75,
+   "s": "PRSG ⇒ 1-PRSG",
+   "d": "Trivial restriction to a single copy (with suitable stretch). The content is in the reverse red arrow: one copy provably cannot be bootstrapped back to many."
+  },
+  {
+   "f": "PRSG",
+   "t": "QBC",
+   "type": "imp",
+   "refs": [
+    "MY22",
+    "AQY22"
+   ],
+   "c": 115,
+   "s": "PRSG ⇒ QBC",
+   "d": "Morimae–Yamakawa [MY22] and Ananth–Qian–Yuen [AQY22] (both CRYPTO 2022): pseudorandom states imply quantum bit commitments — the founding results of 'cryptography without one-way functions'."
+  },
+  {
+   "f": "PRSG",
+   "t": "PrivQM",
+   "type": "imp",
+   "refs": [
+    "JLS18"
+   ],
+   "c": -25,
+   "s": "PRSG ⇒ Private Quantum Money",
+   "d": "[JLS18]: hand out |φ_k⟩ as bills; the bank verifies with the key. Counterfeiting would distinguish the states from Haar-random (which are unclonable)."
+  },
+  {
+   "f": "PRSG",
+   "t": "QDS",
+   "type": "imp",
+   "refs": [
+    "MY22"
+   ],
+   "c": 25,
+   "s": "PRSG ⇒ one-time Quantum Signatures",
+   "d": "[MY22]: Lamport-style one-time signatures whose verification keys are pseudorandom quantum states — digital signatures with no one-way functions."
+  },
+  {
+   "f": "OWSG",
+   "t": "OWPuzz",
+   "type": "imp",
+   "refs": [
+    "KT24"
+   ],
+   "c": 25,
+   "s": "OWSG ⇒ OWPuzz",
+   "d": "[KT24] (STOC 2024): pure-state one-way state generators imply one-way puzzles — measure the state to obtain a classical puzzle whose (inefficient) verifier checks the key against the OWSG. The step that makes OWPuzz the common ground below quantum one-wayness."
+  },
+  {
+   "f": "SVOWSG",
+   "t": "QBC",
+   "type": "eqv",
+   "refs": [
+    "BJ24"
+   ],
+   "c": -35,
+   "s": "SV-OWSG ⇔ QBC",
+   "d": "Batra–Jain [BJ24] (FOCS 2024): quantum bit commitments exist if and only if statistically-verifiable one-way state generators exist — an exact 'search-flavored' characterization of commitments."
+  },
+  {
+   "f": "StatePuzz",
+   "t": "OWPuzz",
+   "type": "eqv",
+   "refs": [
+    "KT25"
+   ],
+   "c": 18,
+   "s": "State Puzzles ⇔ OWPuzz",
+   "d": "[KT25, Thm 1.5] (formally Thm 7.1 + amplification Thm 4.3): weak state puzzles ⇒ distributional OWPuzz ⇒ OWPuzz, via a phase-estimation-to-probability-estimation reduction ('measurements as classical handles on quantum states'); conversely OWPuzz ⇒ strong pure-state puzzles by purifying the key register. Also yields weak ⇔ strong amplification [Thm 1.6]. Concurrent related work: Qian–Raizes–Zhandry obtain commitments from state puzzles by different techniques."
+  },
+  {
+   "f": "OWPuzz",
+   "t": "QBC",
+   "type": "imp",
+   "refs": [
+    "KT24",
+    "CGG24"
+   ],
+   "c": 25,
+   "s": "OWPuzz ⇒ QBC (via EFI)",
+   "d": "[KT24, Thm 1.3] — the technical heart of Commitments from Quantum One-Wayness: OWPuzz ⇒ weak pseudoentropy generator ⇒ PEG ⇒ imbalanced EFI ⇒ commitments (Sections 5–8), handling arbitrary non-flat preimage distributions. [CGG24] give a cleaner EFI-from-weak-OWPuzz construction powering their security amplification."
+  },
+  {
+   "f": "OWPuzz",
+   "t": "QEFID",
+   "type": "imp",
+   "refs": [
+    "KT24",
+    "CGG24"
+   ],
+   "c": 45,
+   "s": "OWPuzz ⇒ QEFID",
+   "d": "The [KT24]/[CGG24] EFI-from-OWPuzz constructions hash down to <em>classical</em> distributions, i.e. they produce EFI pairs with classical outputs (QEFID)."
+  },
+  {
+   "f": "QEFID",
+   "t": "EFI",
+   "type": "imp",
+   "refs": [
+    "BMM24"
+   ],
+   "c": 12,
+   "s": "QEFID ⇒ EFI",
+   "d": "Immediate: classical-output EFI pairs are in particular EFI pairs. [BMM24] show the converse fails relative to their oracle in a strong sense for the surrounding primitives."
+  },
+  {
+   "f": "OWPuzz",
+   "t": "csOWPuzz",
+   "type": "imp",
+   "refs": [
+    "MSY24"
+   ],
+   "c": 15,
+   "s": "OWPuzz ⇒ cs-OWPuzz",
+   "d": "Trivial weakening: security against QPT adversaries in particular holds against PPT adversaries. The classically-secure variant is where quantum advantage lives [MSY24]."
+  },
+  {
+   "f": "csOWPuzz",
+   "t": "IVPoQ",
+   "type": "eqv",
+   "refs": [
+    "MSY24"
+   ],
+   "c": 18,
+   "s": "cs-OWPuzz ⇔ IV-PoQ",
+   "d": "[MSY24] (STOC 2025): inefficient-verifier proofs of quantumness exist iff classically-secure one-way puzzles exist, proven via inefficiently-verifiable one-way functions (IV-OWF) as a bridge. First QCCC application of one-way puzzles, answering an open question of [CGG24]."
+  },
+  {
+   "f": "Meta",
+   "t": "OWPuzz",
+   "type": "eqv",
+   "refs": [
+    "KT25",
+    "CGGH24",
+    "HHM25"
+   ],
+   "c": -35,
+   "s": "Quantum advantage / GapK hardness ⇔ OWPuzz",
+   "d": "[KT25, Thm 1.1 & §5]: OWPuzz exist iff estimating output probabilities of quantum circuits is hard on average (to 1±1/poly multiplicative error); with Assumption 1 (RCS/BosonSampling-style conjectures) + P^#P ⊄ ioBQP/qpoly this founds Microcrypt on #P-hardness. [CGGH24]: OWPuzz ⇔ average-case hardness of GapK over quantum-samplable distributions — the first meta-complexity characterization of a quantum primitive. [HHM25]: OWPuzz ⇔ hardness of proper quantum distribution learning."
+  },
+  {
+   "f": "QBC",
+   "t": "EFI",
+   "type": "eqv",
+   "refs": [
+    "BCQ23",
+    "Yan22"
+   ],
+   "c": 12,
+   "s": "QBC ⇔ EFI",
+   "d": "[BCQ23] (ITCS 2023), building on Yan's canonical-form theory [Yan22]: the two halves of a canonical commitment ARE an EFI pair (hiding = indistinguishability, binding = statistical distance), and conversely any EFI pair can be committed with. This is why EFI is billed as 'the minimal assumption for quantum cryptography'."
+  },
+  {
+   "f": "EFI",
+   "t": "MPC",
+   "type": "eqv",
+   "refs": [
+    "BCQ23",
+    "BCKM21",
+    "GLSV21"
+   ],
+   "c": 15,
+   "s": "EFI ⇔ OT ⇔ MPC",
+   "d": "[BCQ23]: EFI pairs are existentially equivalent to quantum OT and secure multiparty computation, using the commitment-based MPC constructions of [BCKM21] and [GLSV21]."
+  },
+  {
+   "f": "EFI",
+   "t": "ZK",
+   "type": "eqv",
+   "refs": [
+    "BCQ23"
+   ],
+   "c": 30,
+   "s": "EFI ⇔ nontrivial Zero-Knowledge",
+   "d": "[BCQ23]: EFI pairs exist iff there is computational zero-knowledge for hard-on-average nontrivial languages in the QIP-style classes they consider — zero-knowledge is another face of the EFI equivalence class."
+  },
+  {
+   "f": "1PRS",
+   "t": "QBC",
+   "type": "imp",
+   "refs": [
+    "MY22",
+    "CCS24"
+   ],
+   "c": -40,
+   "s": "1-PRSG ⇒ QBC",
+   "d": "Single-copy pseudorandom states with stretch already suffice for quantum bit commitments — the [MY22]-style construction consumes one copy; [CCS24] make this explicit in the single-Haar-state world (building 1-PRS, hence commitments, from a single Haar random state oracle)."
+  },
+  {
+   "f": "pqOWF",
+   "t": "QCCCKE",
+   "type": "sep",
+   "refs": [
+    "ACC22"
+   ],
+   "c": 45,
+   "s": "pqOWF ⇏ QCCC KE",
+   "d": "[ACC22] (CRYPTO 2022): key agreement over classical channels cannot be built from a quantum random oracle (i.e., black-box from pqOWF) — unconditionally for perfect completeness when one party is classical, and in general under their Polynomial Compatibility Conjecture. The quantum analogue of Impagliazzo–Rudich, and the reason the QCCC world splinters below OWF."
+  },
+  {
+   "f": "OWPuzz",
+   "t": "EVOWPuzz",
+   "type": "sep",
+   "refs": [
+    "CGG24"
+   ],
+   "c": 190,
+   "s": "OWPuzz ⇏ EV-OWPuzz",
+   "d": "[CGG24]: a black-box separation between one-way puzzles and efficiently verifiable one-way puzzles. Efficient verification is not a free upgrade: relative to their oracle, OWPuzz exist but nothing efficiently checkable does. (The long dashed curve on the right of their Fig. 1.)"
+  },
+  {
+   "f": "QCCCKE",
+   "t": "EVOWPuzz",
+   "type": "sep",
+   "refs": [
+    "CGG24"
+   ],
+   "c": -35,
+   "s": "QCCC KE ⇏ EV-OWPuzz",
+   "d": "[CGG24] (dashed in their figure): QCCC key exchange is black-box separated from EV-OWPuzz — so QCCC KE sits strictly between OWPuzz and EV-OWPuzz."
+  },
+  {
+   "f": "QCCCCom",
+   "t": "EVOWPuzz",
+   "type": "sep",
+   "refs": [
+    "CGG24"
+   ],
+   "c": 30,
+   "s": "QCCC Commitments ⇏ EV-OWPuzz",
+   "d": "[CGG24] (dashed in their figure): QCCC commitments are black-box separated from EV-OWPuzz."
+  },
+  {
+   "f": "PRSG",
+   "t": "pqOWF",
+   "type": "sep",
+   "refs": [
+    "Kre21",
+    "KQST23"
+   ],
+   "c": 45,
+   "s": "PRS/PRU ⇏ pqOWF",
+   "d": "Kretschmer [Kre21]: a quantum oracle relative to which PRUs (hence PRS) exist yet BQP = QMA — so no quantum-secure OWF. [KQST23] strengthen with a classical oracle: quantum commitments and PRS survive even where P = NP. Microcrypt's declaration of independence from Minicrypt."
+  },
+  {
+   "f": "QBC",
+   "t": "OWSG",
+   "type": "sep",
+   "refs": [
+    "BCN24"
+   ],
+   "c": -85,
+   "s": "QBC / EFI ⇏ OWSG",
+   "d": "[BCN24] (EUROCRYPT 2025): a unitary quantum oracle relative to which quantum commitments (EFI) exist but no (efficiently verifiable) one-way state generators. Settles the converse of Khurana–Tomer / Batra–Jain: commitments do NOT black-box give quantum one-wayness."
+  },
+  {
+   "f": "QEFID",
+   "t": "OWSG",
+   "type": "sep",
+   "refs": [
+    "BMM24"
+   ],
+   "c": 105,
+   "s": "QEFID / OWPuzz ⇏ OWSG, ⇏ Quantum Money",
+   "d": "[BMM24] (EUROCRYPT 2025): a quantum unitary oracle relative to which classical-output EFI pairs (QEFID) — and hence one-way puzzles — exist, but OWSGs, quantum money, EV-OWPuzz and unclonable state generators do not. 'A new world in the depths of Microcrypt.'"
+  },
+  {
+   "f": "1PRS",
+   "t": "PRSG",
+   "type": "sep",
+   "refs": [
+    "CCS24",
+    "AGL24"
+   ],
+   "c": 60,
+   "s": "1-PRSG ⇏ PRSG",
+   "d": "[CCS24] and [AGL24] (independent, merged at QCrypt 2024): in the common Haar state model, single-copy pseudorandom states (and commitments) exist statistically, but multi-copy PRS do not — one of the first black-box separations between notions of quantum pseudorandomness."
+  },
+  {
+   "f": "1PRS",
+   "t": "OWPuzz",
+   "type": "sep",
+   "refs": [
+    "AGL24"
+   ],
+   "c": 150,
+   "s": "1-PRSG ⇏ OWPuzz (QCCC crypto)",
+   "d": "[AGL24, §8]: statistically-secure one-way puzzles (and QCCC primitives generally, via the [CGG24]/[KT24] framework) are impossible in the common Haar state model — separating the 1-PRS/commitment world from all QCCC-style, classical-output cryptography."
+  },
+  {
+   "f": "PRI",
+   "t": "PRU",
+   "type": "sep",
+   "refs": [
+    "GLMY25"
+   ],
+   "c": -40,
+   "s": "PRI ⇏ PRU",
+   "d": "[GLMY25] rule out black-box constructions of pseudorandom unitaries from pseudorandom isometries, partially resolving whether the quantum PRF analogues are equivalent."
+  },
+  {
+   "f": "PRFS",
+   "t": "PRI",
+   "type": "sep",
+   "refs": [
+    "GLMY25"
+   ],
+   "c": -38,
+   "s": "PRFS ⇏ PRI",
+   "d": "[GLMY25] rule out black-box constructions of pseudorandom isometries from pseudorandom function-like state generators — the PRU ⇒ PRI ⇒ PRFS hierarchy is strict in the black-box world."
+  },
+  {
+   "f": "PRSG",
+   "t": "QDS",
+   "type": "sep",
+   "refs": [
+    "CM24"
+   ],
+   "c": -40,
+   "s": "PRSG ⇏ Signatures with classical verification keys",
+   "d": "Coladangelo–Mutreja [CM24] (TCC 2024): quantum digital signatures with <em>classical</em> verification keys cannot be built black-box from pseudorandom states — sharpening exactly which flavor of signatures PRS can and cannot buy."
+  }
+ ]
+}

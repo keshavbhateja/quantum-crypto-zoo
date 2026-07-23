@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Crypto Zoo — QuantuMania · CountCrypt · NanoCrypt</title>
+<style>
+  :root{
+    --paper:#FBFAF6; --panel:#F5F3EC; --ink:#191921; --ink-soft:#4A4A55;
+    --rule:#C9C3B4; --rule-soft:#E3DFD3;
+    --imp:#1E1E26; --sep:#B32E2A; --eqv:#1D53B8;
+    --hl:#8A6A00; --hl-bg:#F3E9C8;
+    --serif:"STIX Two Text","STIXGeneral","Cambria","Georgia",serif;
+    --mono:"SFMono-Regular","Consolas","Menlo",monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{font-family:var(--serif); background:var(--paper); color:var(--ink); display:flex; flex-direction:column; overflow:hidden;}
+  header{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; padding:14px 22px 10px; border-bottom:1px solid var(--rule);}
+  header h1{font-size:21px; font-weight:600; letter-spacing:.2px;}
+  header h1 em{font-style:italic; font-weight:400; font-size:16px;}
+  nav.tabs{display:flex; gap:2px; margin-left:8px;}
+  nav.tabs button{
+    font-family:var(--serif); font-size:13.5px; padding:5px 14px; cursor:pointer;
+    border:1px solid var(--rule); border-bottom:none; background:var(--panel); color:var(--ink-soft); border-radius:3px 3px 0 0;
+  }
+  nav.tabs button.on{background:#fff; color:var(--ink); font-weight:600;}
+  header input{margin-left:auto; font-family:var(--serif); font-size:13.5px; border:1px solid var(--rule); background:#fff; color:var(--ink); padding:5px 10px; width:230px; border-radius:2px;}
+  header input:focus{outline:2px solid var(--eqv); outline-offset:1px;}
+  #legend{display:flex; gap:20px; flex-wrap:wrap; align-items:center; padding:7px 22px; font-size:12.5px; color:var(--ink-soft); border-bottom:1px solid var(--rule-soft); background:var(--panel);}
+  .lg{display:flex; align-items:center; gap:7px;}
+  .lg svg{overflow:visible;}
+  #main{flex:1; display:flex; min-height:0;}
+  #graphwrap{flex:1; overflow:auto; position:relative; background:var(--paper);}
+  #zoomctl{position:sticky; top:10px; margin-left:12px; float:left; z-index:5; display:flex; flex-direction:column; gap:4px;}
+  #zoomctl button{width:30px; height:30px; font-size:16px; font-family:var(--serif); border:1px solid var(--rule); background:#fff; cursor:pointer; border-radius:2px;}
+  #zoomctl button:hover{background:var(--panel);}
+  svg#zoo{display:block; margin:0 auto;}
+  .bandlabel{font-size:23px; font-weight:700; letter-spacing:.3px;}
+  .bandsub{font-size:15px; font-style:italic; fill:var(--ink-soft);}
+  .bandline{stroke:var(--ink); stroke-width:0.8; opacity:.55;}
+  .bandhint{font-size:11.5px; fill:var(--ink-soft); font-style:italic;}
+  g.node{cursor:pointer;}
+  g.node rect{fill:#FFFFFF; stroke:var(--ink); stroke-width:1.1; rx:3; transition:stroke-width .12s, fill .12s;}
+  g.node text{font-family:var(--serif); font-size:16.5px; fill:var(--ink); text-anchor:middle;}
+  g.node .sub{font-size:10.5px; fill:var(--ink-soft); font-style:italic;}
+  g.node:hover rect{stroke-width:2;}
+  g.node.sel rect{stroke-width:2.4; fill:var(--hl-bg);}
+  g.node.dim{opacity:.22;}
+  g.node.hit rect{fill:var(--hl-bg); stroke:var(--hl); stroke-width:2;}
+  path.edge{fill:none; cursor:pointer; transition:opacity .12s;}
+  path.edge.imp{stroke:var(--imp); stroke-width:1.7;}
+  path.edge.sep{stroke:var(--sep); stroke-width:1.6; stroke-dasharray:6 5;}
+  path.edge.eqv{stroke:var(--eqv); stroke-width:1.8;}
+  path.ehit{fill:none; stroke:transparent; stroke-width:14; cursor:pointer;}
+  path.edge.dim{opacity:.12;}
+  path.edge.sel{stroke-width:3;}
+  text.eref{font-size:11px; cursor:pointer; font-family:var(--serif);}
+  text.eref.imp{fill:var(--ink-soft);} text.eref.sep{fill:var(--sep);} text.eref.eqv{fill:var(--eqv);}
+  text.eref.dim{opacity:.15;}
+  #panel{width:420px; max-width:45%; border-left:1px solid var(--rule); background:var(--panel); overflow-y:auto; padding:20px 22px 40px;}
+  #panel .placeholder{color:var(--ink-soft); font-style:italic; font-size:14px; line-height:1.55; margin-top:8px;}
+  #panel h2{font-size:20px; font-weight:700; line-height:1.25;}
+  #panel .chip{display:inline-block; font-size:11px; letter-spacing:.6px; text-transform:uppercase; border:1px solid var(--rule); padding:2px 8px; margin:8px 6px 0 0; border-radius:2px; color:var(--ink-soft); background:#fff;}
+  #panel .chip.sepc{color:var(--sep); border-color:var(--sep);}
+  #panel .chip.eqvc{color:var(--eqv); border-color:var(--eqv);}
+  #panel h3{font-size:12px; letter-spacing:1.2px; text-transform:uppercase; font-weight:600; color:var(--ink-soft); margin:20px 0 6px; border-bottom:1px solid var(--rule-soft); padding-bottom:3px;}
+  #panel p{font-size:14.5px; line-height:1.62; margin-bottom:8px;}
+  #panel .eli5{background:#fff; border-left:3px solid var(--hl); padding:10px 12px; font-size:14.5px; line-height:1.6;}
+  #panel .formal{background:#fff; border:1px solid var(--rule-soft); padding:11px 13px; font-size:13.8px; line-height:1.7;}
+  #panel .formal .m{font-style:italic;}
+  #panel details summary{cursor:pointer; font-size:13.5px; color:var(--eqv); margin:4px 0;}
+  #panel ul{list-style:none;}
+  #panel li.paper{padding:8px 0; border-bottom:1px dotted var(--rule-soft); font-size:13.5px; line-height:1.5;}
+  #panel li.paper .tag{font-family:var(--mono); font-size:11px; color:var(--sep); margin-right:6px;}
+  #panel a{color:var(--eqv); text-decoration:none;}
+  #panel a:hover{text-decoration:underline;}
+  #panel li.rel{font-size:13.5px; line-height:1.5; padding:5px 0; cursor:pointer; border-bottom:1px dotted var(--rule-soft);}
+  #panel li.rel:hover{background:#fff;}
+  #panel li.rel .arrow{font-weight:700;}
+  #panel li.rel .arrow.sepc{color:var(--sep);}
+  #panel li.rel .arrow.eqvc{color:var(--eqv);}
+  #panel .note{font-size:12.5px; color:var(--ink-soft); font-style:italic; line-height:1.5;}
+  /* papers index view */
+  #papersview{flex:1; overflow-y:auto; padding:22px 30px 60px; display:none;}
+  #papersview h2{font-size:19px; margin-bottom:4px;}
+  #papersview .sub{font-size:13px; color:var(--ink-soft); font-style:italic; margin-bottom:14px;}
+  .prow{display:flex; gap:14px; padding:11px 4px; border-bottom:1px solid var(--rule-soft); align-items:baseline;}
+  .prow .tag{font-family:var(--mono); font-size:12px; color:var(--sep); min-width:86px;}
+  .prow .body{flex:1;}
+  .prow .body a{color:var(--eqv); text-decoration:none; font-size:15px;}
+  .prow .body a:hover{text-decoration:underline;}
+  .prow .meta{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+  .prow .uses{margin-top:5px; display:flex; flex-wrap:wrap; gap:5px;}
+  .use{font-size:11px; border:1px solid var(--rule); background:#fff; padding:1px 7px; border-radius:9px; cursor:pointer; color:var(--ink-soft);}
+  .use.edgeu{border-style:dashed;}
+  .use:hover{background:var(--hl-bg); color:var(--ink);}
+  footer{padding:6px 22px; border-top:1px solid var(--rule-soft); font-size:11.5px; color:var(--ink-soft); font-style:italic; background:var(--panel);}
+  @media (max-width:800px){
+    #main{flex-direction:column;}
+    #panel{width:100%; max-width:100%; max-height:46%; border-left:none; border-top:1px solid var(--rule);}
+    header input{width:100%; margin-left:0;}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quantum Crypto Zoo <em>— implications &amp; black-box separations below one-way functions</em></h1>
+  <nav class="tabs">
+    <button id="tab-zoo" class="on">Zoo</button>
+    <button id="tab-papers">Papers index</button>
+  </nav>
+  <input id="q" type="search" placeholder="Find a primitive (e.g. OWPuzz, EFI)…" aria-label="search primitives">
+</header>
+<div id="legend">
+  <span class="lg"><svg width="34" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#1E1E26" stroke-width="1.7"/><polygon points="26,1.5 34,5 26,8.5" fill="#1E1E26"/></svg> construction (A ⇒ B)</span>
+  <span class="lg"><svg width="34" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#B32E2A" stroke-width="1.6" stroke-dasharray="5 4"/><polygon points="26,1.5 34,5 26,8.5" fill="#B32E2A"/></svg> black-box separation (A ⇏ B)</span>
+  <span class="lg"><svg width="40" height="10"><polygon points="8,1.5 0,5 8,8.5" fill="#1D53B8"/><line x1="8" y1="5" x2="32" y2="5" stroke="#1D53B8" stroke-width="1.8"/><polygon points="32,1.5 40,5 32,8.5" fill="#1D53B8"/></svg> equivalence</span>
+  <span class="lg" style="font-style:italic;">click any box or arrow · hover to trace connections</span>
+</div>
+<div id="main">
+  <div id="graphwrap">
+    <div id="zoomctl">
+      <button id="zin" title="Zoom in">+</button>
+      <button id="zout" title="Zoom out">−</button>
+      <button id="zfit" title="Fit width" style="font-size:11px;">fit</button>
+    </div>
+    <svg id="zoo" role="img" aria-label="Graph of quantum cryptographic primitives"></svg>
+  </div>
+  <div id="papersview"></div>
+  <aside id="panel" aria-live="polite">
+    <p class="placeholder">Welcome to the zoo.<br><br>
+    The map is arranged after Figure&nbsp;1 of Chung–Goldin–Gray [CGG24]: three horizontal <b>worlds</b> separated by rules.<br><br>
+    <b>QuantuMania</b> — primitives breakable with a QCMA oracle; their existence implies BQP ≠ QCMA.<br>
+    <b>CountCrypt</b> — primitives breakable with a PP (counting) oracle; their existence implies BQP ≠ PP.<br>
+    <b>NanoCrypt</b> — primitives (EFI, commitments, MPC…) <i>not known</i> to break even with a PP oracle; they might survive even if BQP = PP.<br><br>
+    Click a primitive for an ELI5, the rigorous definition, and the papers. Click an arrow for the exact theorem that proves it. The <b>Papers index</b> tab lists every reference with everywhere it appears.</p>
+  </aside>
+</div>
+<footer>Click any box or arrow. Edge and node data live in <code>data.js</code> — edit that one file to grow the zoo. Statements here are curated summaries; the linked papers are the definitive source.</footer>
+
+<script src="data.js"></script>
+<script>
+const DATA = window.ZOO_DATA;
+const PAPERS = DATA.papers, NODES = DATA.nodes, EDGES = DATA.edges, BANDS = DATA.bands;
+const CW = DATA.meta.canvas.w, CH = DATA.meta.canvas.h;
+const svg = document.getElementById('zoo');
+svg.setAttribute('viewBox', `0 0 ${CW} ${CH}`);
+const NS = "http://www.w3.org/2000/svg";
+const nodeById = Object.fromEntries(NODES.map(n=>[n.id,n]));
+const NODE_H = 46;
+function el(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function paperLi(tag){
+  const p = PAPERS[tag];
+  if(!p) return `<li class="paper"><span class="tag">[${tag}]</span> (see the citing paper's bibliography)</li>`;
+  return `<li class="paper"><span class="tag">[${tag}]</span> <a href="${p.u}" target="_blank" rel="noopener">${p.t}</a><br><span style="color:var(--ink-soft)">${p.a} — ${p.v}</span></li>`;
+}
+/* defs */
+const defs = el('defs', {}, svg);
+[["ah-imp","#1E1E26"],["ah-sep","#B32E2A"],["ah-eqv","#1D53B8"]].forEach(([id,color])=>{
+  const m = el('marker',{id, viewBox:"0 0 10 10", refX:9, refY:5, markerWidth:7.5, markerHeight:7.5, orient:"auto-start-reverse"}, defs);
+  el('path',{d:"M0,0 L10,5 L0,10 z", fill:color}, m);
+});
+/* bands */
+const gBands = el('g',{},svg);
+BANDS.forEach((b,i)=>{
+  if(i>0) el('line',{x1:20,y1:b.y0,x2:CW-20,y2:b.y0,class:"bandline"},gBands);
+  const t = el('text',{x:38,y:b.y0+58,class:"bandlabel"},gBands); t.textContent=b.name;
+  if(b.cond){ const c = el('text',{x:38,y:b.y0+82,class:"bandsub"},gBands); c.textContent=b.cond; }
+  const h = el('text',{x:38,y:b.y0+(b.cond?102:82),class:"bandhint"},gBands); h.textContent=b.hint;
+});
+/* edges */
+function anchor(n, towards){
+  const dx = towards.x-n.x, dy = towards.y-n.y;
+  const hw = n.w/2+4, hh = NODE_H/2+4;
+  const sx = dx===0? Infinity : hw/Math.abs(dx);
+  const sy = dy===0? Infinity : hh/Math.abs(dy);
+  const s = Math.min(sx, sy);
+  return {x:n.x+dx*s, y:n.y+dy*s};
+}
+const gEdges = el('g',{},svg), gRefs = el('g',{},svg);
+const edgeEls = [];
+EDGES.forEach((e,idx)=>{
+  const A = nodeById[e.f], B = nodeById[e.t];
+  const mx=(A.x+B.x)/2, my=(A.y+B.y)/2;
+  const dx=B.x-A.x, dy=B.y-A.y, len=Math.hypot(dx,dy)||1;
+  const nx=-dy/len, ny=dx/len;
+  const cx=mx+nx*e.c, cy=my+ny*e.c;
+  const a1=anchor(A,{x:cx,y:cy}), a2=anchor(B,{x:cx,y:cy});
+  const d=`M ${a1.x} ${a1.y} Q ${cx} ${cy} ${a2.x} ${a2.y}`;
+  const path = el('path',{d, class:`edge ${e.type}`, "marker-end":`url(#ah-${e.type})`},gEdges);
+  if(e.type==='eqv') path.setAttribute('marker-start','url(#ah-eqv)');
+  const hit = el('path',{d, class:'ehit'},gEdges);
+  const lx=(a1.x+2*cx+a2.x)/4, ly=(a1.y+2*cy+a2.y)/4;
+  const lbl = el('text',{x:lx, y:ly-5, class:`eref ${e.type}`, "text-anchor":"middle"},gRefs);
+  lbl.textContent = `[${e.refs.join(", ")}]`;
+  e._els = {path, hit, lbl}; edgeEls.push(e);
+  [hit, lbl].forEach(t=>{
+    t.addEventListener('click', ()=>selectEdge(idx));
+    t.addEventListener('mouseenter', ()=>hoverEdge(e,true));
+    t.addEventListener('mouseleave', ()=>hoverEdge(e,false));
+  });
+});
+/* nodes */
+const gNodes = el('g',{},svg);
+NODES.forEach(n=>{
+  const g = el('g',{class:'node', tabindex:0, role:"button", "aria-label":n.label},gNodes);
+  el('rect',{x:n.x-n.w/2, y:n.y-NODE_H/2, width:n.w, height:NODE_H},g);
+  const t = el('text',{x:n.x, y:n.y+(n.sub? -1 : 6)},g); t.textContent=n.label;
+  if(n.sub){ const s = el('text',{x:n.x, y:n.y+15, class:'sub'},g); s.textContent=n.sub; }
+  n._el=g;
+  g.addEventListener('click', ()=>selectNode(n.id));
+  g.addEventListener('keydown', ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); selectNode(n.id);} });
+  g.addEventListener('mouseenter', ()=>hoverNode(n,true));
+  g.addEventListener('mouseleave', ()=>hoverNode(n,false));
+});
+/* interaction */
+const panel = document.getElementById('panel');
+function clearSel(){ NODES.forEach(n=>n._el.classList.remove('sel')); edgeEls.forEach(e=>e._els.path.classList.remove('sel')); }
+function clearDim(){ NODES.forEach(n=>n._el.classList.remove('dim')); edgeEls.forEach(e=>{e._els.path.classList.remove('dim'); e._els.lbl.classList.remove('dim');}); }
+function hoverNode(n,on){
+  if(!on){ clearDim(); return; }
+  const touching = new Set();
+  edgeEls.forEach(e=>{
+    const inc = (e.f===n.id||e.t===n.id);
+    e._els.path.classList.toggle('dim',!inc);
+    e._els.lbl.classList.toggle('dim',!inc);
+    if(inc){touching.add(e.f); touching.add(e.t);}
+  });
+  NODES.forEach(m=>m._el.classList.toggle('dim', !touching.has(m.id) && m.id!==n.id));
+}
+function hoverEdge(e,on){
+  if(!on){ clearDim(); return; }
+  edgeEls.forEach(x=>{ const same = x===e;
+    x._els.path.classList.toggle('dim',!same); x._els.lbl.classList.toggle('dim',!same);});
+  NODES.forEach(m=>m._el.classList.toggle('dim', m.id!==e.f && m.id!==e.t));
+}
+function relList(id){
+  const items = edgeEls.map((e,idx)=>({e,idx})).filter(o=>o.e.f===id||o.e.t===id);
+  if(!items.length) return "";
+  return `<h3>Known relations</h3><ul>` + items.map(o=>{
+    const e=o.e; const other = e.f===id? e.t : e.f;
+    const dirOut = e.f===id;
+    const arrow = e.type==='eqv' ? '⟺' : (e.type==='sep' ? (dirOut?'⇏':'⇍') : (dirOut?'⟶':'⟵'));
+    const cls = e.type==='sep'?'sepc':(e.type==='eqv'?'eqvc':'');
+    return `<li class="rel" data-eidx="${o.idx}"><span class="arrow ${cls}">${arrow}</span> ${nodeById[other].label} <span style="color:var(--ink-soft)">[${e.refs.join(", ")}]</span></li>`;
+  }).join("") + `</ul>`;
+}
+const WORLDNAME = BANDS.map(b=>b.name);
+function selectNode(id, fromPapers){
+  if(fromPapers) showTab('zoo');
+  clearSel();
+  const n = nodeById[id]; n._el.classList.add('sel');
+  panel.innerHTML = `
+    <h2>${n.label}${n.sub? ` <span style="font-weight:400;font-style:italic;font-size:15px;">— ${n.sub}</span>`:""}</h2>
+    <span class="chip">${WORLDNAME[n.world]}</span>
+    <h3>ELI5</h3><div class="eli5">${n.eli5}</div>
+    <h3>Rigorous definition</h3>
+    <details open><summary>show / hide</summary><div class="formal">${n.formal}</div></details>
+    ${n.note? `<h3>Notes</h3><p class="note">${n.note}</p>`:""}
+    ${relList(id)}
+    <h3>Key papers</h3><ul>${n.papers.map(paperLi).join("")}</ul>`;
+  wireRelClicks();
+  panel.scrollTop = 0;
+}
+function selectEdge(idx, fromPapers){
+  if(fromPapers) showTab('zoo');
+  clearSel();
+  const e = edgeEls[idx]; e._els.path.classList.add('sel');
+  const cls = e.type==='sep'?'sepc':(e.type==='eqv'?'eqvc':'');
+  panel.innerHTML = `
+    <h2>${e.s}</h2>
+    <span class="chip ${cls}">${e.type==='imp'?'construction':(e.type==='sep'?'black-box separation':'equivalence')}</span>
+    <span class="chip">${nodeById[e.f].label} ${e.type==='eqv'?'⟺':(e.type==='sep'?'⇏':'⟶')} ${nodeById[e.t].label}</span>
+    <h3>The theorem</h3><p>${e.d}</p>
+    <h3>Papers proving this</h3><ul>${e.refs.map(paperLi).join("")}</ul>
+    <p class="note">Tip: click the two endpoint boxes for their definitions.</p>`;
+  panel.scrollTop = 0;
+}
+function wireRelClicks(){
+  panel.querySelectorAll('li.rel').forEach(li=>{
+    li.addEventListener('click', ()=>selectEdge(+li.dataset.eidx));
+  });
+}
+/* search */
+const q = document.getElementById('q');
+q.addEventListener('input', ()=>{
+  const v = q.value.trim().toLowerCase();
+  NODES.forEach(n=>{
+    const hit = v && (n.label.toLowerCase().includes(v) || (n.sub||"").toLowerCase().includes(v) || n.id.toLowerCase().includes(v));
+    n._el.classList.toggle('hit', !!hit);
+  });
+});
+/* zoom */
+let zoomW = CW;
+const setW = w => { zoomW=Math.max(500,Math.min(2800,w)); svg.setAttribute('width',zoomW); };
+document.getElementById('zin').onclick = ()=>setW(zoomW*1.2);
+document.getElementById('zout').onclick = ()=>setW(zoomW/1.2);
+document.getElementById('zfit').onclick = ()=>setW(document.getElementById('graphwrap').clientWidth-20);
+setW(document.getElementById('graphwrap').clientWidth-20);
+/* ---------- papers index ---------- */
+const papersview = document.getElementById('papersview');
+function buildPapersIndex(){
+  // usage map: tag -> {nodes:[ids], edges:[idx]}
+  const usage = {};
+  const touch = tag => usage[tag] || (usage[tag] = {nodes:[], edges:[]});
+  NODES.forEach(n => n.papers.forEach(t => touch(t).nodes.push(n.id)));
+  EDGES.forEach((e,i) => e.refs.forEach(t => touch(t).edges.push(i)));
+  const tags = Object.keys(PAPERS);
+  // sort by year embedded in tag suffix, then tag
+  const year = t => { const m=t.match(/(\d{2})$/); if(!m) return 99; const y=+m[1]; return y>50? 1900+y : 2000+y; };
+  tags.sort((a,b)=> year(a)-year(b) || a.localeCompare(b));
+  papersview.innerHTML = `<h2>Papers index — ${tags.length} references</h2>
+    <div class="sub">Sorted by year. Chips show every node (solid) and arrow (dashed) in the zoo that cites the paper; click a chip to jump there.</div>` +
+    tags.map(tag=>{
+      const p = PAPERS[tag], u = usage[tag]||{nodes:[],edges:[]};
+      const chips = u.nodes.map(id=>`<span class="use" data-node="${id}">${nodeById[id].label}</span>`).join("") +
+                    u.edges.map(i=>`<span class="use edgeu" data-edge="${i}">${EDGES[i].s}</span>`).join("");
+      return `<div class="prow"><div class="tag">[${tag}]</div>
+        <div class="body"><a href="${p.u}" target="_blank" rel="noopener">${p.t}</a>
+        <div class="meta">${p.a} — ${p.v}</div>
+        <div class="uses">${chips || '<span style="font-size:11px;color:var(--ink-soft);font-style:italic">background reference</span>'}</div></div></div>`;
+    }).join("");
+  papersview.querySelectorAll('.use[data-node]').forEach(c=>c.addEventListener('click',()=>selectNode(c.dataset.node,true)));
+  papersview.querySelectorAll('.use[data-edge]').forEach(c=>c.addEventListener('click',()=>selectEdge(+c.dataset.edge,true)));
+}
+buildPapersIndex();
+/* tabs */
+const tabZoo = document.getElementById('tab-zoo'), tabPapers = document.getElementById('tab-papers');
+const graphwrap = document.getElementById('graphwrap');
+function showTab(which){
+  const zoo = which==='zoo';
+  tabZoo.classList.toggle('on', zoo); tabPapers.classList.toggle('on', !zoo);
+  graphwrap.style.display = zoo? '' : 'none';
+  panel.style.display = zoo? '' : 'none';
+  papersview.style.display = zoo? 'none' : 'block';
+}
+tabZoo.onclick = ()=>showTab('zoo');
+tabPapers.onclick = ()=>showTab('papers');
+</script>
+</body>
+</html>
